@@ -6,9 +6,6 @@ from importlib import import_module
 from pathlib import Path
 from typing import Literal, cast
 
-import tree_sitter_c_sharp
-import tree_sitter_embedded_template
-import tree_sitter_yaml
 from tree_sitter import Language, Parser
 
 SupportedLanguage = Literal[
@@ -198,14 +195,6 @@ def get_binding(language_name: SupportedLanguage) -> object:
     Returns:
         A pycapsule object
     """
-    if language_name == "yaml":
-        return tree_sitter_yaml.language()
-
-    if language_name == "csharp":
-        return tree_sitter_c_sharp.language()
-
-    if language_name == "embeddedtemplate":
-        return tree_sitter_embedded_template.language()
 
     try:
         module = import_module(name=f".bindings.{language_name}", package=__package__)

@@ -114,13 +114,13 @@ class BdistWheel(bdist_wheel):
 
 setup(
     packages=find_packages(include=["tree_sitter_language_pack", "tree_sitter_language_pack.bindings"]),
-    package_data={"tree_sitter_language_pack": ["py.typed"]},
-    data_files=[("parsers", data_files)],
-    ext_modules=extensions,
+    package_data={"tree_sitter_language_pack": ["py.typed", "bindings/*.so"]},
+    # data_files=[("parsers", data_files)],
+    # ext_modules=extensions,
     include_package_data=True,
     cmdclass={
-        "build_ext": BuildExt,
+        # "build_ext": BuildExt,
         "bdist_wheel": BdistWheel,
     },
-    options={"build_ext": {"inplace": True}},
+    # options={"build_ext": {"inplace": True}},
 )
